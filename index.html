@@ -7,6 +7,36 @@
   <meta name="description" content="Daoyuan Jin is a Ph.D. Candidate in Cornell ECE working on embodied and agentic AI for scientific discovery.">
   <link rel="canonical" href="https://dyjin2.github.io/">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .news-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      color: var(--link);
+      background: white;
+      border: 1px solid #cbd8e2;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .news-toggle::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .news-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+    .news-toggle:hover { background: #f4f8fc; }
+    .news-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    @media screen {
+      #news-items.collapsed > li:nth-child(n+3) { display: none; }
+    }
+    @media print { .news-toggle { display: none; } }
+  </style>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -34,12 +64,29 @@
 
   <section id="news">
     <h2>News</h2>
-    <ul class="dated">
+    <ul class="dated" id="news-items">
       <li><time datetime="2026-11-05">Nov. 2026</time><span>Our review, <a href="https://doi.org/10.1038/s44264-026-00199-w">Agentic AI in transforming agriculture: a review</a>, is now published in <em>npj Sustainable Agriculture</em>.</span></li>
       <li><time datetime="2026-08-11">Aug. 2026</time><span>Passed my A Exam on August 11 and advanced to Ph.D. candidacy at Cornell ECE.</span></li>
       <li><time datetime="2025-08">Aug. 2025</time><span>Our <a href="https://arxiv.org/abs/2508.19383">Aleks preprint</a> on autonomous scientific discovery in plant science is available.</span></li>
       <li><time datetime="2024-05-1">May 2024</time><span>Passed both of my ECE Q Exams on Linear Systems (003) and Random Processes & Probability (008).</span></li>
     </ul>
+    <script>
+      const news = document.getElementById('news-items');
+      if (news.children.length > 2) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'news-toggle';
+        toggle.setAttribute('aria-controls', news.id);
+        function showNews(expanded) {
+          news.classList.toggle('collapsed', !expanded);
+          toggle.setAttribute('aria-expanded', String(expanded));
+          toggle.textContent = expanded ? 'Show less' : 'Show all news';
+        }
+        showNews(false);
+        toggle.addEventListener('click', () => showNews(news.classList.contains('collapsed')));
+        news.after(toggle);
+      }
+    </script>
   </section>
 
   <!-- Selected Research is retained here for future use; remove this comment to restore it.
@@ -134,6 +181,20 @@
       </div>
     </article>
   </section>
+  <script>
+    // Upload a cover with the same basename as its SVG. Keep the SVG as a fallback.
+    for (const image of document.querySelectorAll('#projects .project img')) {
+      const base = image.getAttribute('src').replace(/\.svg$/, '');
+      const formats = ['webp', 'jpg', 'png', 'jpeg'];
+      const cover = new Image();
+      function tryNext() {
+        if (formats.length) cover.src = base + '.' + formats.shift();
+      }
+      cover.onload = () => { image.src = cover.src; };
+      cover.onerror = tryNext;
+      tryNext();
+    }
+  </script>
   <script src="slides.js" defer></script>
 
   <section id="publications">
