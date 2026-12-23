@@ -1,6 +1,6 @@
 # Daoyuan Jin's homepage
 
-Static HTML and CSS, hosted at https://dyjin2.github.io/. No build tools, packages, or JavaScript are required.
+Static HTML and CSS, hosted at https://dyjin2.github.io/. No build tools or packages are required. See [project slides](assets/slides/) for PDF filenames. The optional slides.js script activates links when PDFs are available. Replace the illustrations in assets/projects/ by changing the corresponding image paths in index.html.
 
 ## Update the site
 
