@@ -4,7 +4,6 @@ Upload public PDF files directly here on main. Once Pages deploys, refresh the h
 
 - `aleks.pdf` — Aleks · Autonomous Scientific Discovery
 - `lab-robot.pdf` — Mobile Manipulation for Laboratory Automation
-- `robot-learning.pdf` — VR Teleoperation and Robot Learning
 - `microrobot.pdf` — Magnetic Microrobots for Single-Cell Manipulation
 - `pose-estimation.pdf` — Human Pose Estimation for Robotic Perception
 
